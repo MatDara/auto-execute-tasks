@@ -17,6 +17,8 @@ When you run `/auto-execute-tasks`, the agent:
 
 It does **not** ask you questions while it works. When something is unclear, it makes a sensible choice and writes down why.
 
+It does **not** add comments to your code. It keeps code readable through clear names and puts explanations in the `documentation/` folder instead. Existing comments stay unless a task requires changing them.
+
 ### What it will never do
 
 - Commit or push your code with Git.
@@ -146,7 +148,7 @@ Now the agent does the work. This can take minutes or hours, depending on the nu
 
 > **Important:** Your agent may stop to ask for permission before it edits files or runs commands. While it waits, no work happens. If you want it to run overnight, set your agent's permissions so it can edit files and run commands in this project without asking. Check your agent's documentation for how to do this. Only do this in a project you have backed up.
 
-If `/auto-execute-tasks` doesn't work in your agent, type `Use the auto-execute-tasks skill` instead.
+If your agent has no slash commands, type `Use the auto-execute-tasks skill` instead. In Claude Code, this doesn't work: the skill only starts when you type `/auto-execute-tasks`, so it never starts by accident.
 
 ### 4. Check the results
 
@@ -162,6 +164,27 @@ When the agent is done, look at these files in your project:
 Each run creates its own dated folder in `documentation/`, so older runs are never overwritten.
 
 To continue, add new tasks to `TASKS.md` and run `/auto-execute-tasks` again.
+
+## Usage and cost
+
+A run uses a lot of your agent's usage limit, because the agent re-reads your project and its own notes many times.
+
+One test run as an example:
+
+| | |
+|---|---|
+| Setup | Claude Code, Claude Opus, effort `high`, a mid-sized Godot game project |
+| Tasks | 4 (2 small, 2 medium) |
+| Time | 22 minutes, of which about 9 minutes were spent waiting for tests |
+| Usage | About 18% of the Claude Pro 5-hour limit, about 2-3% of the weekly limit |
+
+This is one run. Your usage depends on the size of your project, the size of your tasks and the model you use.
+
+**If you hit your usage limit during a run:** the agent stops, but its progress is saved. Finished tasks are already in `COMPLETED.md`, and the dated folder in `documentation/` records where it stopped. Wait until your limit resets, then start the agent again and type:
+
+```
+/auto-execute-tasks Resume the last execution
+```
 
 ## Works with
 
